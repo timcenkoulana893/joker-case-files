@@ -1,0 +1,75 @@
+{
+  "_canvas": "tapFrac is [x / screenWidth, yFromTop / screenHeight]. The CanvasScaler matches on HEIGHT at 1080x2400, so the canvas is exactly 2400 units tall on every device and exactly 1080x2400 on the capture phone, which uba-screenshot forces to 1080x2400. Every coordinate below is therefore the control's own canvas position divided by those two numbers, read out of the layout constants in JcConfig.cs and out of the generator in JcCaseGen.cs rather than estimated from a picture, and checked box by box by the offline layout mirror.",
+  "_walk": "The five playfield taps are the five REAL clues of case 1 attempt 1 - the exact room a fresh install opens - replayed by the headless harness on the shipped JcCaseGen/JcRound: seed 104729, 7 marks of which 2 are plants, chain MEANS -> MOTIVE -> TRACE -> VERDICT -> ALIBI. They come back mark-taken, mark-taken, mark-taken, mark-taken, last-clue, and the fifth flips the case to the corkboard. Each one lifts the wash over the whole playfield and lights one more silhouette in the room, so a frame differs from the one before it across half the screen rather than in a counter.",
+  "_safety": "Only the clock can end a case, it starts at 150 s and the five taps leave it at 160 s of a 165 s ceiling, so nothing can finish early. The idle backstop arms after 24 s of silence; the longest wait below is 2.6 s, so it never fires inside the walk. If a tap ever missed, the room answers with an ink splat and three seconds - the walk carries on and the next tap still lands.",
+  "steps": [
+    {
+      "waitLoader": true,
+      "wait": 2.5,
+      "shot": "01_MenuScreen"
+    },
+    {
+      "tapFrac": [
+        0.5,
+        0.65
+      ],
+      "label": "PLAY",
+      "wait": 2.6,
+      "shot": "02_GameScreen_Sweep"
+    },
+    {
+      "tapFrac": [
+        0.2261,
+        0.5126
+      ],
+      "label": "MARK ONE",
+      "wait": 2.0,
+      "shot": "03_GameScreen_Clue1"
+    },
+    {
+      "tapFrac": [
+        0.5088,
+        0.6449
+      ],
+      "label": "MARK TWO",
+      "wait": 2.0,
+      "shot": "04_GameScreen_Clue2"
+    },
+    {
+      "tapFrac": [
+        0.5294,
+        0.5231
+      ],
+      "label": "MARK THREE",
+      "wait": 2.0,
+      "shot": "05_GameScreen_Clue3"
+    },
+    {
+      "tapFrac": [
+        0.7965,
+        0.5393
+      ],
+      "label": "MARK FOUR",
+      "wait": 2.0,
+      "shot": "06_GameScreen_Clue4"
+    },
+    {
+      "tapFrac": [
+        0.4904,
+        0.4261
+      ],
+      "label": "MARK FIVE",
+      "wait": 2.6,
+      "shot": "07_GameScreen_Corkboard"
+    },
+    {
+      "tapFrac": [
+        0.887,
+        0.0708
+      ],
+      "label": "PAUSE",
+      "wait": 2.4,
+      "shot": "08_PauseCard"
+    }
+  ]
+}
